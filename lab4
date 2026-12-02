@@ -1,0 +1,54 @@
+package com.example.myapplicationapahova4laba;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.EditText;
+import android.content.SharedPreferences;
+
+public class MainActivity extends AppCompatActivity {
+
+    private EditText LastName;
+    private EditText Ganr;
+    private EditText CountOfProject;
+    private EditText Phone;
+    private EditText DateOfBirthday;
+
+    SharedPreferences settings;
+    private static final String PREFS_FILE = "WriterAccount";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        settings = getSharedPreferences(PREFS_FILE, MODE_PRIVATE);
+
+        LastName = findViewById(R.id.LastName);
+        Ganr = findViewById(R.id.Ganr);
+        CountOfProject = findViewById(R.id.CountOfProject);
+        Phone = findViewById(R.id.Phone);
+        DateOfBirthday = findViewById(R.id.DateOfBirthday);
+    }
+    
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        String countStr = CountOfProject.getText().toString().trim();
+        byte countB = 0;
+
+        if (!countStr.isEmpty())
+        {
+            countB = Byte.parseByte(countStr);
+        }
+
+        outState.putByte("CountOfProject", countB);
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+
+        byte countSave = savedInstanceState.getByte("CountOfProject");
+        CountOfProject.setText(Byte.toString(countSave));
+    }
+}
